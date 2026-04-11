@@ -31,6 +31,10 @@ BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 %define		archopt	-OpPENTIUM4
 %endif
 
+%if 0%{?_enable_debug_packages}
+%define		debugopt -g -gw
+%endif
+
 %description
 Mad-Pascal (MP) is a 32-bit Turbo Pascal compiler for Atari 8-Bit and
 other MOS 6502 CPU-based computers. By design, it is compatible with
@@ -70,7 +74,7 @@ Przykładowy kod dla Mad Pascal.
 %build
 cd origin
 
-fpc -Mdelphi -vh -O3 %{?archopt} mp.pas
+fpc -Mdelphi -vh -O3 %{?archopt} %{?debugopt} mp.pas
 
 %install
 rm -rf $RPM_BUILD_ROOT
